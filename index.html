@@ -9,8 +9,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --background: #ffffff;
@@ -35,7 +35,7 @@
     body {
       background: var(--background);
       color: var(--text);
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Manrope', sans-serif;
       font-weight: 400;
       line-height: 1.7;
     }
@@ -127,6 +127,8 @@
       margin-bottom: 28px;
     }
 
+    /* Buttons */
+
     .button {
       display: inline-block;
       padding: 11px 20px;
@@ -134,11 +136,14 @@
       color: white;
       font-size: 13px;
       font-weight: 600;
+      border: 1px solid transparent;
       transition: 0.2s;
     }
 
     .button:hover {
-      background: var(--accent);
+      background: #e7f1fb;
+      color: var(--accent);
+      border-color: #c8dced;
     }
 
     .secondary-button {
@@ -148,39 +153,29 @@
       margin-left: 8px;
     }
 
-    /* Abstract visual */
+    /* Circular headshot */
 
     .visual {
-      height: 320px;
-      padding: 14px;
-      background: var(--surface);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.8fr;
-      grid-template-rows: 1fr 1fr 0.8fr;
-      gap: 10px;
+      height: 360px;
+      width: 360px;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      padding: 0;
     }
 
-    .visual div {
-      border: 1px solid #dcdfe4;
-      background: white;
-    }
-
-    .visual .block-one {
-      grid-row: span 2;
-      background: #e9edf1;
-    }
-
-    .visual .block-two {
-      background: #dce4ed;
-    }
-
-    .visual .block-three {
-      grid-column: span 2;
-      background: #f0f1f3;
-    }
-
-    .visual .block-four {
-      background: #e2e5e9;
+    .visual img {
+      display: block;
+      width: min(100%, 330px);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 50%;
+      border: 8px solid #e7f1fb;
+      box-shadow: 0 12px 32px rgba(30, 55, 80, 0.10);
     }
 
     /* General sections */
@@ -283,29 +278,18 @@
       color: var(--muted);
     }
 
-    /* Resume and contact */
+    /* Contact */
 
-    .resume-box, .contact-box {
+    .contact-box {
       background: var(--surface);
       padding: 32px;
-    }
-
-    .resume-box p, .contact-box p {
-      color: var(--muted);
-      margin-bottom: 20px;
-      font-size: 15px;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .contact-links a:hover {
-      color: var(--accent);
+      gap: 12px;
+      margin-top: 20px;
     }
 
     footer {
@@ -350,6 +334,10 @@
         height: 220px;
       }
 
+      .visual img {
+        width: 220px;
+      }
+
       section {
         padding: 55px 0;
       }
@@ -379,7 +367,6 @@
       <div class="nav-links">
         <a href="#about">about</a>
         <a href="#projects">projects</a>
-        <a href="#resume">resume</a>
         <a href="#connect">connect</a>
       </div>
     </nav>
@@ -388,6 +375,9 @@
   <main>
 
     <div class="container">
+
+      <!-- Hero -->
+
       <section class="hero" id="home" style="border: none;">
         <div>
           <div class="eyebrow">Portfolio · 2026</div>
@@ -405,25 +395,26 @@
           </p>
 
           <a href="#about" class="button">About Me ↗</a>
+
           <a href="#projects" class="button secondary-button">
             My Projects ↗
           </a>
+
+          <a href="resume.pdf" class="button secondary-button">
+            Resume ↗
+          </a>
         </div>
 
-        <div class="visual" aria-hidden="true">
-          <div class="block-one"></div>
-          <div></div>
-          <div class="block-two"></div>
-          <div class="block-three"></div>
-          <div></div>
-          <div class="block-four"></div>
+        <div class="visual">
+          <img src="headshot.JPG" alt="Headshot of Brenda">
         </div>
       </section>
+
+      <!-- About Me -->
 
       <section id="about">
         <div class="section-heading">
           <h2>About Me</h2>
-          <span>01 / 04</span>
         </div>
 
         <div class="about-grid">
@@ -445,9 +436,6 @@
           </div>
 
           <div>
-            <p>
-            </p>
-
             <div class="skills">
               <span class="skill">Python</span>
               <span class="skill">R</span>
@@ -462,10 +450,11 @@
         </div>
       </section>
 
+      <!-- Projects -->
+
       <section id="projects">
         <div class="section-heading">
           <h2>My Projects</h2>
-          <span>02 / 04</span>
         </div>
 
         <p class="section-intro" style="margin-bottom: 28px;">
@@ -484,6 +473,7 @@
                 transcriptomic and proteomic datasets to support
                 exploration and comparison of tuberculosis research data.
               </p>
+
               <div class="skills">
                 <span class="skill">R</span>
                 <span class="skill">Shiny</span>
@@ -502,6 +492,7 @@
                 Exploratory data analysis, statistical visualization
                 and programming projects using Python and R.
               </p>
+
               <div class="skills">
                 <span class="skill">Python</span>
                 <span class="skill">Pandas</span>
@@ -521,6 +512,7 @@
                 participant behaviour and event experience through
                 data and technology.
               </p>
+
               <div class="skills">
                 <span class="skill">Analytics</span>
                 <span class="skill">Technology</span>
@@ -533,40 +525,22 @@
         </div>
       </section>
 
-      <section id="resume">
-        <div class="section-heading">
-          <h2>Resume</h2>
-          <span>03 / 04</span>
-        </div>
-
-        <div class="resume-box">
-          <h3>Interested in learning more about my experience?</h3>
-          <p>
-            Explore my professional background, education,
-            technical skills and experience.
-          </p>
-          <a href="resume.pdf" class="button">View Resume ↗</a>
-        </div>
-      </section>
+      <!-- Let's Connect -->
 
       <section id="connect">
-        <div class="section-heading">
-          <h2>Connect</h2>
-          <span>04 / 04</span>
-        </div>
-
         <div class="contact-box">
-          <h3>Let's connect.</h3>
-          <p>
-            Interested in collaborating, discussing opportunities
-            or learning more about my work? I'd love to hear from you.
-          </p>
+          <h3>Let's Connect.</h3>
 
           <div class="contact-links">
-            <a href="https://www.linkedin.com/in/brendasoljic" target="_blank"
-               rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/brendasoljic"
-               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button secondary-button"
+               href="https://www.linkedin.com/in/brendasoljic"
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn</a>
+
+            <a class="button secondary-button"
+               href="https://github.com/brendasoljic"
+               target="_blank"
+               rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </section>

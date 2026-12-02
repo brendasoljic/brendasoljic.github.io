@@ -290,56 +290,38 @@
       color: var(--muted);
     }
 
-    /* Credentials & Recognition */
+    /* Additional About Me details */
 
-    .credentials-grid {
+    .profile-details {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .profile-detail {
+      display: flex;
+      align-items: center;
       gap: 14px;
     }
 
-    .credential-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 4px solid #e7f1fb;
-      padding: 25px;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      transition: 0.2s;
-    }
-
-    .credential-card:hover {
-      border-color: #dce5ee;
-      background: #ffffff;
-    }
-
-    .credential-icon {
+    .profile-detail-icon {
       color: #b8d5ec;
-      font-size: 30px;
+      font-size: 25px;
       line-height: 1;
-      margin-bottom: 5px;
+      min-width: 30px;
+      text-align: center;
     }
 
-    .credential-card h3 {
-      font-size: 16px;
-      color: var(--text);
-      letter-spacing: -0.3px;
+    .profile-detail h3 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
-    .credential-card p {
+    .profile-detail p {
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .credential-number {
-      color: var(--text);
-      font-size: 30px;
-      font-weight: 800;
-      line-height: 1;
+      margin: 0;
     }
 
     /* Contact section */
@@ -600,14 +582,6 @@
         gap: 25px;
       }
 
-      .credentials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .credential-card {
-        min-height: auto;
-      }
-
       .project {
         padding: 18px;
       }
@@ -636,13 +610,13 @@
       <div class="nav-links">
         <a href="#about">about</a>
         <a href="#projects">projects</a>
-        <a href="#experience">experience</a>
         <a href="#connect">connect</a>
       </div>
     </nav>
   </header>
 
   <main>
+
     <div class="container">
 
       <!-- Hero -->
@@ -716,11 +690,30 @@
               <span class="skill">Client Consulting</span>
               <span class="skill">Stakeholder Management</span>
               <span class="skill">Cvent</span>
+              <span class="skill">5 Cvent Certifications</span>
               <span class="skill">Stova</span>
               <span class="skill">Linux</span>
               <span class="skill">AWS</span>
               <span class="skill">Git & GitHub</span>
               <span class="skill">WCAG 2.2 Accessibility</span>
+            </div>
+
+            <div class="profile-details">
+              <div class="profile-detail">
+                <div class="profile-detail-icon" aria-hidden="true">◎</div>
+                <div>
+                  <h3>Languages</h3>
+                  <p>English · Croatian</p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <div class="profile-detail-icon" aria-hidden="true">✦</div>
+                <div>
+                  <h3>President's Club Award</h3>
+                  <p>Outstanding Performance</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -799,43 +792,11 @@
         </div>
       </section>
 
-      <!-- Credentials & Recognition -->
-
-      <section id="experience">
-        <div class="section-heading">
-          <h2>Credentials & Recognition</h2>
-        </div>
-
-        <div class="credentials-grid">
-
-          <article class="credential-card">
-            <div class="credential-icon" aria-hidden="true">◎</div>
-            <h3>LANGUAGES</h3>
-            <p>English</p>
-            <p>Croatian</p>
-          </article>
-
-          <article class="credential-card">
-            <div class="credential-icon" aria-hidden="true">✧</div>
-            <h3>CVENT CERTIFICATIONS</h3>
-            <div class="credential-number">05</div>
-            <p>Professional platform certifications</p>
-          </article>
-
-          <article class="credential-card">
-            <div class="credential-icon" aria-hidden="true">✦</div>
-            <h3>RECOGNITION</h3>
-            <p><strong>President's Club Award</strong></p>
-            <p>Outstanding Performance</p>
-          </article>
-
-        </div>
-      </section>
-
       <!-- Let's Connect -->
 
       <section id="connect">
         <div class="contact-box">
+
           <h3>Let's Connect.</h3>
 
           <div class="contact-links">
@@ -861,6 +822,7 @@
             </button>
 
           </div>
+
         </div>
       </section>
 
@@ -968,6 +930,7 @@
     const openContact = document.getElementById('openContact');
     const closeContact = document.getElementById('closeContact');
 
+    // Submit the contact form without navigating away from the portfolio.
     const contactForm = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
     const sendButton = document.getElementById('sendButton');
@@ -1010,11 +973,7 @@
       document.body.classList.add('modal-open');
 
       setTimeout(() => {
-        if (!contactForm.hidden) {
-          document.getElementById('contactName').focus();
-        } else {
-          closeContact.focus();
-        }
+        document.getElementById('contactName').focus();
       }, 200);
     }
 
@@ -1027,13 +986,18 @@
     }
 
     openContact.addEventListener('click', openModal);
+
     closeContact.addEventListener('click', closeModal);
+
+    // Close when clicking outside the modal
 
     contactModal.addEventListener('click', function(event) {
       if (event.target === contactModal) {
         closeModal();
       }
     });
+
+    // Close with Escape key
 
     document.addEventListener('keydown', function(event) {
       if (

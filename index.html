@@ -444,6 +444,49 @@
       margin-top: 2px;
     }
 
+    .contact-form button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Contact form success message */
+
+    .success-message {
+      background: var(--contact-blue);
+      padding: 38px 24px;
+      text-align: center;
+    }
+
+    .success-message[hidden] {
+      display: none;
+    }
+
+    .success-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .success-message h3 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .success-message p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
     /* Footer */
 
     footer {
@@ -539,7 +582,6 @@
   </header>
 
   <main>
-
     <div class="container">
 
       <!-- Hero -->
@@ -693,7 +735,6 @@
 
       <section id="connect">
         <div class="contact-box">
-
           <h3>Let's Connect.</h3>
 
           <div class="contact-links">
@@ -719,7 +760,6 @@
             </button>
 
           </div>
-
         </div>
       </section>
 
@@ -753,7 +793,8 @@
       </p>
 
       <form class="contact-form"
-            action="https://formsubmit.co/hello@brendasoljic.ca"
+            id="contactForm"
+            action="https://formsubmit.co/ajax/brendasoljic8@gmail.com"
             method="POST">
 
         <label for="contactName">Name</label>
@@ -791,11 +832,31 @@
           name="_template"
           value="table">
 
-        <button type="submit" class="button">
+        <button type="submit"
+                class="button"
+                id="sendButton">
           Send Message
         </button>
 
       </form>
+
+      <!-- Success message shown after successful submission -->
+
+      <div class="success-message"
+           id="successMessage"
+           role="status"
+           aria-live="polite"
+           hidden>
+
+        <div class="success-icon" aria-hidden="true">✓</div>
+
+        <h3>Message sent!</h3>
+
+        <p>
+          Thank you for reaching out. I’ll be in touch as soon as possible.
+        </p>
+
+      </div>
 
     </div>
   </div>
@@ -809,12 +870,61 @@
     </div>
   </footer>
 
-  <!-- Modal functionality -->
+  <!-- Modal and contact form functionality -->
 
   <script>
     const contactModal = document.getElementById('contactModal');
     const openContact = document.getElementById('openContact');
     const closeContact = document.getElementById('closeContact');
+
+    // Contact form elements
+
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    const sendButton = document.getElementById('sendButton');
+    const originalButtonText = sendButton.textContent.trim();
+
+    // Submit the contact form without leaving the portfolio.
+
+    contactForm.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      sendButton.disabled = true;
+      sendButton.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || 'The message could not be sent.'
+          );
+        }
+
+        // Replace the form with the confirmation message.
+
+        contactForm.hidden = true;
+        successMessage.hidden = false;
+
+      } catch (error) {
+        sendButton.disabled = false;
+        sendButton.textContent = originalButtonText;
+
+        alert(
+          'Sorry, your message could not be sent. Please try again.'
+        );
+      }
+    });
+
+    // Open the contact modal.
 
     function openModal() {
       contactModal.classList.add('active');
@@ -822,9 +932,17 @@
       document.body.classList.add('modal-open');
 
       setTimeout(() => {
-        document.getElementById('contactName').focus();
+        const nameField = document.getElementById('contactName');
+
+        if (!contactForm.hidden) {
+          nameField.focus();
+        } else {
+          closeContact.focus();
+        }
       }, 200);
     }
+
+    // Close the contact modal.
 
     function closeModal() {
       contactModal.classList.remove('active');
@@ -838,7 +956,7 @@
 
     closeContact.addEventListener('click', closeModal);
 
-    // Close when clicking outside the modal
+    // Close when clicking outside the modal.
 
     contactModal.addEventListener('click', function(event) {
       if (event.target === contactModal) {
@@ -846,7 +964,7 @@
       }
     });
 
-    // Close with Escape key
+    // Close with Escape key.
 
     document.addEventListener('keydown', function(event) {
       if (

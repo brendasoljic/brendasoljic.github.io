@@ -290,6 +290,171 @@
       color: var(--muted);
     }
 
+    /* VIDO project card and detail popup */
+
+    .project-description {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 780px;
+      margin-top: 12px;
+    }
+
+    .demo-preview {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .demo-preview img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .demo-preview:hover img {
+      transform: scale(1.015);
+    }
+
+    .demo-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.94);
+      color: #242424;
+      font-size: 24px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .demo-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .project-modal {
+      width: min(100%, 900px);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 42px;
+      background: #fff;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .project-modal .modal-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      margin: -24px -24px 0 0;
+      z-index: 2;
+      background: #fff;
+    }
+
+    .project-modal-eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .project-modal h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .project-tagline {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    .project-modal-section {
+      margin-top: 25px;
+    }
+
+    .project-modal-section h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .project-modal-section p,
+    .project-modal-section li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .project-modal-section ul {
+      padding-left: 20px;
+    }
+
+    .project-modal-section li {
+      margin-bottom: 8px;
+    }
+
+    .project-video {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-video h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .project-video p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-video video {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      background: #111;
+    }
+
+    @media (max-width: 700px) {
+      .demo-caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .project-modal {
+        padding: 28px 20px;
+      }
+
+      .project-modal .modal-close {
+        margin: -14px -10px 0 0;
+      }
+    }
+
     /* Additional About Me details */
 
     .profile-details {
@@ -731,28 +896,33 @@
           data analytics and technology.
         </p>
 
-        <div class="project-list">
+        <article class="project" style="display:block;">
+          <div class="project-type">Research · Clinical Bioinformatics · Data Visualization</div>
+          <h3>MtB Experiment Dashboard</h3>
+          <p class="project-description">
+            An R Shiny dashboard my research partner Maya and I built with the Vaccine and Infectious Disease Organization (VIDO). It brings published <em>M. tuberculosis</em> transcriptomic and proteomic datasets into one searchable tool, so researchers can look up a gene, compare conditions and visualize expression without digging through separate supplementary spreadsheets.
+          </p>
 
-          <article class="project">
-            <div>
-              <div class="project-type">Research · Bioinformatics</div>
-              <h3>Mycobacterium tuberculosis Research Dashboard</h3>
-              <p>
-                An interactive R Shiny application integrating
-                transcriptomic and proteomic datasets to support
-                exploration and comparison of tuberculosis research data.
-              </p>
+          <div class="skills">
+            <span class="skill">R</span>
+            <span class="skill">Shiny</span>
+            <span class="skill">Bioconductor</span>
+            <span class="skill">Transcriptomics</span>
+            <span class="skill">Proteomics</span>
+            <span class="skill">Interactive Data Visualization</span>
+          </div>
 
-              <div class="skills">
-                <span class="skill">R</span>
-                <span class="skill">Shiny</span>
-                <span class="skill">Bioconductor</span>
-                <span class="skill">Data Visualization</span>
-              </div>
-            </div>
-            <span class="project-arrow">↗</span>
-          </article>
+          <button type="button" class="demo-preview" id="openProject" aria-label="View MtB Experiment Dashboard project details and video walkthrough">
+            <img src="portfolio-assets/vido-database-preview.jpg" alt="Preview of the MtB Experiment Dashboard">
+            <span class="demo-play" aria-hidden="true">↗</span>
+            <span class="demo-caption">
+              <span>Explore the MtB Experiment Dashboard</span>
+              <span>Project details &amp; video walkthrough ↗</span>
+            </span>
+          </button>
+        </article>
 
+        <div class="project-list" style="margin-top:18px;">
           <article class="project">
             <div>
               <div class="project-type">Analytics · Data Visualization</div>
@@ -788,7 +958,6 @@
               </div>
             </div>
           </article>
-
         </div>
       </section>
 
@@ -796,11 +965,9 @@
 
       <section id="connect">
         <div class="contact-box">
-
           <h3>Let's Connect.</h3>
 
           <div class="contact-links">
-
             <a class="button secondary-button"
                href="https://www.linkedin.com/in/brendasoljic"
                target="_blank"
@@ -820,25 +987,80 @@
                     id="openContact">
               Email
             </button>
-
           </div>
-
         </div>
       </section>
 
     </div>
   </main>
 
+  <!-- MtB Experiment Dashboard Project Popup -->
+
+  <div class="modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <button type="button" class="modal-close" id="closeProject" aria-label="Close project details">&times;</button>
+
+      <div class="project-modal-eyebrow">Research · Clinical Bioinformatics · Data Visualization</div>
+      <h2 id="projectModalTitle">MtB Experiment Dashboard</h2>
+
+      <p class="project-tagline">
+        An interactive database for exploring <em>Mycobacterium tuberculosis</em> gene expression and protein data from published studies, all in one place.
+      </p>
+
+      <div class="project-modal-section">
+        <h3>Why we built it</h3>
+        <p>
+          Tuberculosis research produces a lot of valuable gene expression data. Most of it is published as supplementary Excel files attached to individual papers, and every study formats its data differently: different column names, gene identifiers and measurement scales. Comparing how a single gene behaves across studies meant opening several files, lining up the identifiers by hand and hoping nothing got lost along the way.
+        </p>
+        <p style="margin-top:12px;">
+          Working with my research partner Maya at VIDO, our goal was to bring that data into one place, so researchers could spend their time interpreting results instead of reformatting spreadsheets.
+        </p>
+      </div>
+
+      <div class="project-modal-section">
+        <h3>What it does</h3>
+        <p>
+          The dashboard combines four published datasets: three transcriptomic studies and one proteomic study, covering conditions such as antibiotic (moxifloxacin) exposure and stress adaptation. Behind the scenes, each dataset is cleaned, standardized and merged into a single structured data object. Missing and duplicate gene IDs are handled automatically, and every value stays linked to its original publication.
+        </p>
+
+        <ul style="margin-top:12px;">
+          <li><strong>Browse by gene:</strong> Search any gene to see its expression values across every dataset, with adjusted p-values where they're available.</li>
+          <li><strong>Compare conditions:</strong> Select two experimental conditions to see the relative change in expression for one or more genes.</li>
+          <li><strong>Explore heatmaps:</strong> View interactive heatmaps of selected genes or a window of neighbouring genes. Clicking any cell shows the gene details and links to the source publication.</li>
+          <li><strong>Compare transcripts and proteins:</strong> Plot absolute transcript abundance against absolute protein abundance, with linear or log2 scaling.</li>
+          <li><strong>Filter differentially expressed genes:</strong> Narrow the results by direction (up or down) and minimum fold-change.</li>
+          <li><strong>Trace the source:</strong> An overview page summarizes each experiment and links directly to the paper on PubMed, PMC or DOI.</li>
+        </ul>
+      </div>
+
+      <div class="project-modal-section">
+        <h3>Built with</h3>
+        <p>R, Shiny, bslib, Bioconductor (SummarizedExperiment), plotly, DT, dplyr and readxl.</p>
+      </div>
+
+      <div class="project-modal-section">
+        <h3>Impact</h3>
+        <p>
+          The tool turns scattered, inconsistently formatted research data into a single resource that can be searched and kept traceable to its sources. It's also designed so new datasets can be added as the research grows.
+        </p>
+      </div>
+
+      <div class="project-video">
+        <h3>Dashboard walkthrough</h3>
+        <p>A walkthrough of the dashboard: searching a gene, comparing conditions, exploring the interactive heatmap and plotting transcript vs. protein abundance.</p>
+
+        <video id="vidoVideo" controls playsinline preload="metadata" poster="portfolio-assets/vido-database-preview.jpg">
+          <source src="portfolio-assets/vido-database-demo.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+    </div>
+  </div>
+
   <!-- Contact Modal -->
 
-  <div class="modal-overlay"
-       id="contactModal"
-       aria-hidden="true">
-
-    <div class="contact-modal"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="modalTitle">
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
       <button type="button"
               class="modal-close"
@@ -898,7 +1120,6 @@
         <button type="submit" class="button" id="sendButton">
           Send Message
         </button>
-
       </form>
 
       <div class="success-message"
@@ -910,7 +1131,6 @@
         <h3>Message sent!</h3>
         <p>Thank you for reaching out. I’ll be in touch as soon as possible.</p>
       </div>
-
     </div>
   </div>
 
@@ -926,6 +1146,35 @@
   <!-- Modal functionality -->
 
   <script>
+    // MtB Experiment Dashboard project popup
+    const projectModal = document.getElementById('projectModal');
+    const openProject = document.getElementById('openProject');
+    const closeProject = document.getElementById('closeProject');
+    const vidoVideo = document.getElementById('vidoVideo');
+
+    function showProject() {
+      projectModal.classList.add('active');
+      projectModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      openProject.focus();
+    }
+
+    function hideProject() {
+      projectModal.classList.remove('active');
+      projectModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      vidoVideo.pause();
+      vidoVideo.currentTime = 0;
+      openProject.focus();
+    }
+
+    openProject.addEventListener('click', showProject);
+    closeProject.addEventListener('click', hideProject);
+
+    projectModal.addEventListener('click', function(event) {
+      if (event.target === projectModal) hideProject();
+    });
+
     const contactModal = document.getElementById('contactModal');
     const openContact = document.getElementById('openContact');
     const closeContact = document.getElementById('closeContact');
@@ -986,24 +1235,20 @@
     }
 
     openContact.addEventListener('click', openModal);
-
     closeContact.addEventListener('click', closeModal);
 
-    // Close when clicking outside the modal
-
+    // Close when clicking outside the contact modal.
     contactModal.addEventListener('click', function(event) {
       if (event.target === contactModal) {
         closeModal();
       }
     });
 
-    // Close with Escape key
-
+    // Close either popup with the Escape key.
     document.addEventListener('keydown', function(event) {
-      if (
-        event.key === 'Escape' &&
-        contactModal.classList.contains('active')
-      ) {
+      if (event.key === 'Escape' && projectModal.classList.contains('active')) {
+        hideProject();
+      } else if (event.key === 'Escape' && contactModal.classList.contains('active')) {
         closeModal();
       }
     });

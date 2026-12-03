@@ -440,6 +440,14 @@
       background: #111;
     }
 
+    .project-credits {
+      margin-top: 16px;
+      color: #707070;
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
     @media (max-width: 700px) {
       .demo-caption {
         flex-direction: column;
@@ -1012,6 +1020,7 @@
         <p>
           Tuberculosis research produces a lot of valuable gene expression data. Most of it is published as supplementary Excel files attached to individual papers, and every study formats its data differently: different column names, gene identifiers and measurement scales. Comparing how a single gene behaves across studies meant opening several files, lining up the identifiers by hand and hoping nothing got lost along the way.
         </p>
+
         <p style="margin-top:12px;">
           Working with my research partner Maya at VIDO, our goal was to bring that data into one place, so researchers could spend their time interpreting results instead of reformatting spreadsheets.
         </p>
@@ -1053,14 +1062,25 @@
           <source src="portfolio-assets/vido-database-demo.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
+
+        <p class="project-credits">
+          Developed as part of a Clinical Bioinformatics placement with VIDO, under the supervision of Dr. Mohamed Helmy, in collaboration with
+          Dr. Neeraj Dhar and Srivathsa Shankar Kurpad of the TB Imaging Lab at the University of Saskatchewan.
+        </p>
       </div>
     </div>
   </div>
 
   <!-- Contact Modal -->
 
-  <div class="modal-overlay" id="contactModal" aria-hidden="true">
-    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-overlay"
+       id="contactModal"
+       aria-hidden="true">
+
+    <div class="contact-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
 
       <button type="button"
               class="modal-close"
@@ -1120,6 +1140,7 @@
         <button type="submit" class="button" id="sendButton">
           Send Message
         </button>
+
       </form>
 
       <div class="success-message"
@@ -1131,6 +1152,7 @@
         <h3>Message sent!</h3>
         <p>Thank you for reaching out. I’ll be in touch as soon as possible.</p>
       </div>
+
     </div>
   </div>
 

@@ -290,14 +290,18 @@
       color: var(--muted);
     }
 
-    /* VIDO project card and detail popup */
+    /* Project descriptions use the full available card width */
 
-    .project-description {
+    .project .project-description {
       color: var(--muted);
       font-size: 14px;
-      max-width: 780px;
+      line-height: 1.8;
+      width: 100%;
+      max-width: none;
       margin-top: 12px;
     }
+
+    /* VIDO project card and detail popup */
 
     .demo-preview {
       position: relative;
@@ -904,9 +908,12 @@
           data analytics and technology.
         </p>
 
+        <!-- VIDO Project -->
+
         <article class="project" style="display:block;">
           <div class="project-type">Research · Clinical Bioinformatics · Data Visualization</div>
           <h3>MtB Experiment Dashboard</h3>
+
           <p class="project-description">
             An R Shiny dashboard my research partner Maya and I built with the Vaccine and Infectious Disease Organization (VIDO). It brings published <em>M. tuberculosis</em> transcriptomic and proteomic datasets into one searchable tool, so researchers can look up a gene, compare conditions and visualize expression without digging through separate supplementary spreadsheets.
           </p>
@@ -931,6 +938,7 @@
         </article>
 
         <div class="project-list" style="margin-top:18px;">
+
           <article class="project">
             <div>
               <div class="project-type">Analytics · Data Visualization</div>
@@ -953,7 +961,8 @@
             <div>
               <div class="project-type">Technology · Event Analytics</div>
               <h3>Measuring Engagement</h3>
-              <p>
+
+              <p class="project-description">
                 An engagement measurement framework exploring
                 participant behaviour and event experience through
                 data and technology.
@@ -966,6 +975,7 @@
               </div>
             </div>
           </article>
+
         </div>
       </section>
 
@@ -973,9 +983,11 @@
 
       <section id="connect">
         <div class="contact-box">
+
           <h3>Let's Connect.</h3>
 
           <div class="contact-links">
+
             <a class="button secondary-button"
                href="https://www.linkedin.com/in/brendasoljic"
                target="_blank"
@@ -995,6 +1007,7 @@
                     id="openContact">
               Email
             </button>
+
           </div>
         </div>
       </section>
@@ -1006,9 +1019,16 @@
 
   <div class="modal-overlay" id="projectModal" aria-hidden="true">
     <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-      <button type="button" class="modal-close" id="closeProject" aria-label="Close project details">&times;</button>
+
+      <button type="button"
+              class="modal-close"
+              id="closeProject"
+              aria-label="Close project details">
+        &times;
+      </button>
 
       <div class="project-modal-eyebrow">Research · Clinical Bioinformatics · Data Visualization</div>
+
       <h2 id="projectModalTitle">MtB Experiment Dashboard</h2>
 
       <p class="project-tagline">
@@ -1017,6 +1037,7 @@
 
       <div class="project-modal-section">
         <h3>Why we built it</h3>
+
         <p>
           Tuberculosis research produces a lot of valuable gene expression data. Most of it is published as supplementary Excel files attached to individual papers, and every study formats its data differently: different column names, gene identifiers and measurement scales. Comparing how a single gene behaves across studies meant opening several files, lining up the identifiers by hand and hoping nothing got lost along the way.
         </p>
@@ -1028,6 +1049,7 @@
 
       <div class="project-modal-section">
         <h3>What it does</h3>
+
         <p>
           The dashboard combines four published datasets: three transcriptomic studies and one proteomic study, covering conditions such as antibiotic (moxifloxacin) exposure and stress adaptation. Behind the scenes, each dataset is cleaned, standardized and merged into a single structured data object. Missing and duplicate gene IDs are handled automatically, and every value stays linked to its original publication.
         </p>
@@ -1056,16 +1078,25 @@
 
       <div class="project-video">
         <h3>Dashboard walkthrough</h3>
-        <p>A walkthrough of the dashboard: searching a gene, comparing conditions, exploring the interactive heatmap and plotting transcript vs. protein abundance.</p>
 
-        <video id="vidoVideo" controls playsinline preload="metadata" poster="portfolio-assets/vido-database-preview.jpg">
+        <p>
+          A walkthrough of the dashboard: searching a gene, comparing conditions, exploring the interactive heatmap and plotting transcript vs. protein abundance.
+        </p>
+
+        <video id="vidoVideo"
+               controls
+               playsinline
+               preload="metadata"
+               poster="portfolio-assets/vido-database-preview.jpg">
           <source src="portfolio-assets/vido-database-demo.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
 
         <p class="project-credits">
-          Developed as part of a Clinical Bioinformatics placement with VIDO, under the supervision of Dr. Mohamed Helmy, in collaboration with
-          Dr. Neeraj Dhar and Srivathsa Shankar Kurpad of the TB Imaging Lab at the University of Saskatchewan.
+          Developed as part of a Clinical Bioinformatics placement with VIDO,
+          under the supervision of Dr. Mohamed Helmy, in collaboration with
+          Dr. Neeraj Dhar and Srivathsa Shankar Kurpad of the TB Imaging Lab
+          at the University of Saskatchewan.
         </p>
       </div>
     </div>
@@ -1140,7 +1171,6 @@
         <button type="submit" class="button" id="sendButton">
           Send Message
         </button>
-
       </form>
 
       <div class="success-message"
@@ -1152,7 +1182,6 @@
         <h3>Message sent!</h3>
         <p>Thank you for reaching out. I’ll be in touch as soon as possible.</p>
       </div>
-
     </div>
   </div>
 
@@ -1169,6 +1198,7 @@
 
   <script>
     // MtB Experiment Dashboard project popup
+
     const projectModal = document.getElementById('projectModal');
     const openProject = document.getElementById('openProject');
     const closeProject = document.getElementById('closeProject');
@@ -1194,18 +1224,23 @@
     closeProject.addEventListener('click', hideProject);
 
     projectModal.addEventListener('click', function(event) {
-      if (event.target === projectModal) hideProject();
+      if (event.target === projectModal) {
+        hideProject();
+      }
     });
+
+    // Contact form modal
 
     const contactModal = document.getElementById('contactModal');
     const openContact = document.getElementById('openContact');
     const closeContact = document.getElementById('closeContact');
 
-    // Submit the contact form without navigating away from the portfolio.
     const contactForm = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
     const sendButton = document.getElementById('sendButton');
     const originalButtonText = sendButton.textContent.trim();
+
+    // Submit the contact form without navigating away from the portfolio.
 
     contactForm.addEventListener('submit', async function(event) {
       event.preventDefault();
@@ -1260,6 +1295,7 @@
     closeContact.addEventListener('click', closeModal);
 
     // Close when clicking outside the contact modal.
+
     contactModal.addEventListener('click', function(event) {
       if (event.target === contactModal) {
         closeModal();
@@ -1267,6 +1303,7 @@
     });
 
     // Close either popup with the Escape key.
+
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape' && projectModal.classList.contains('active')) {
         hideProject();

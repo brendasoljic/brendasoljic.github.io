@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Brenda Soljic's professional portfolio showcasing experience in event technology, analytics, research and bioinformatics.">
+  <meta name="description" content="Brenda Soljic's professional portfolio showcasing experience in event technology, analytics, research, and bioinformatics.">
   <title>Brenda Soljic | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -320,9 +319,11 @@
       transition: transform 0.25s ease;
     }
 
-    .demo-preview:hover img { transform: scale(1.015); }
+    .demo-preview:hover img {
+      transform: scale(1.015);
+    }
 
-    /* Preview image for the Training Log app */
+    /* Portrait preview for the Training Log mobile app */
 
     .training-preview img {
       object-fit: contain;
@@ -426,7 +427,9 @@
       padding-left: 20px;
     }
 
-    .project-modal-section li { margin-bottom: 8px; }
+    .project-modal-section li {
+      margin-bottom: 8px;
+    }
 
     .project-video {
       margin-top: 30px;
@@ -452,17 +455,47 @@
       background: #111;
     }
 
+    /* Training Log is a portrait-format mobile app recording.
+       Keep its natural aspect ratio and give it enough height to be readable. */
+
+    .project-video.training-video video {
+      display: block;
+      width: auto;
+      height: min(76vh, 850px);
+      max-width: 100%;
+      max-height: none;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .collaboration-credit {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
     @media (max-width: 700px) {
-      .demo-caption { flex-direction: column; gap: 2px; }
-      .project-modal { padding: 28px 20px; }
-      .project-modal .modal-close { margin: -14px -10px 0 0; }
+      .demo-caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .project-modal {
+        padding: 28px 20px;
+      }
+
+      .project-modal .modal-close {
+        margin: -14px -10px 0 0;
+      }
     }
 
     /* Additional About Me details */
 
     .profile-details {
       display: grid;
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
       margin-top: 28px;
     }
 
@@ -470,6 +503,13 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    @media (max-width: 700px) {
+      .profile-details {
+        grid-template-columns: 1fr;
+      }
     }
 
     .profile-detail-icon {
@@ -799,9 +839,9 @@
 
           <p>
             I'm a multidisciplinary professional with a background
-            in microbiology, clinical bioinformatics, event technology
+            in microbiology, clinical bioinformatics, event technology,
             and analytics. I'm interested in exploring data, building
-            solutions and turning complex information into meaningful
+            solutions, and turning complex information into meaningful
             insights.
           </p>
 
@@ -832,7 +872,7 @@
           <div>
             <p>
               My professional background brings together science,
-              technology, analytics and project management.
+              technology, analytics, and project management.
               I hold a Bachelor of Science in Microbiology from
               the University of Guelph and a Graduate Certificate
               in Clinical Bioinformatics from Humber Polytechnic.
@@ -841,7 +881,7 @@
             <p>
               Through my experience in event technology and consulting,
               I've developed an interest in understanding how people
-              interact with technology, using data to measure engagement
+              interact with technology, using data to measure engagement,
               and finding ways to improve digital experiences.
             </p>
           </div>
@@ -860,10 +900,10 @@
               <span class="skill">Cvent</span>
               <span class="skill">5 Cvent Certifications</span>
               <span class="skill">Stova</span>
-              <span class="skill">Linux</span>
               <span class="skill">AWS</span>
               <span class="skill">Git & GitHub</span>
               <span class="skill">WCAG 2.2 Accessibility</span>
+              <span class="skill">Lab: PCR, cell culture, microscopy</span>
             </div>
 
             <div class="profile-details">
@@ -896,18 +936,15 @@
 
         <p class="section-intro" style="margin-bottom: 28px;">
           Projects with video walkthroughs showcasing research,
-          product design, data and technology.
+          product design, data, and technology.
         </p>
-
-        <!-- MtB Experiment Dashboard -->
 
         <article class="project" style="display:block;">
           <div class="project-type">Research · Clinical Bioinformatics · Data Visualization</div>
           <h3>MtB Experiment Dashboard</h3>
           <p class="project-description">
-            An R Shiny dashboard my research partner Maya and I built with the Vaccine and Infectious Disease Organization (VIDO). It brings published <em>M. tuberculosis</em> transcriptomic and proteomic datasets into one searchable tool, so researchers can look up a gene, compare conditions and visualize expression without digging through separate supplementary spreadsheets.
+            An R Shiny dashboard my research partner Maya and I built with the Vaccine and Infectious Disease Organization (VIDO). It brings published <em>M. tuberculosis</em> transcriptomic and proteomic datasets into one searchable tool, so researchers can look up a gene, compare conditions, and visualize expression without digging through separate supplementary spreadsheets.
           </p>
-
           <div class="skills">
             <span class="skill">R</span>
             <span class="skill">Shiny</span>
@@ -916,7 +953,6 @@
             <span class="skill">Proteomics</span>
             <span class="skill">Interactive Data Visualization</span>
           </div>
-
           <button type="button" class="demo-preview" id="openProject" aria-label="View MtB Experiment Dashboard project details and video walkthrough">
             <img src="portfolio-assets/vido-database-preview.jpg" alt="Preview of the MtB Experiment Dashboard">
             <span class="demo-play" aria-hidden="true">↗</span>
@@ -927,15 +963,15 @@
           </button>
         </article>
 
-        <!-- Training Log -->
-
         <article class="project" style="display:block; margin-top:18px;">
           <div class="project-type">Product Design · Fitness Technology · AI-Assisted Development</div>
           <h3>Training Log</h3>
           <p class="project-description">
-            A mobile-first fitness app I designed and built with Claude, Anthropic's AI assistant. It builds workouts with animated form demos, logs sets and runs, sets calorie and macro targets that respect my diet, and adjusts its suggestions to each phase of the menstrual cycle. It brings workouts, food, running and cycle tracking together in one place.
+            A mobile-first fitness app I designed and built with Claude, Anthropic's AI assistant. It builds workouts with animated form demos, logs sets and runs, sets calorie and macro targets that respect my diet, and adjusts its suggestions to each phase of the menstrual cycle. It brings workouts, food, running, and cycle tracking together in one place.
           </p>
-
+          <p class="project-description">
+            Designed and tested by me, coded in collaboration with Claude (Anthropic).
+          </p>
           <div class="skills">
             <span class="skill">HTML</span>
             <span class="skill">CSS</span>
@@ -944,9 +980,8 @@
             <span class="skill">SVG Animation</span>
             <span class="skill">Data Visualization</span>
           </div>
-
           <button type="button" class="demo-preview training-preview" id="openTraining" aria-label="View Training Log project details and video walkthrough">
-            <img src="portfolio-assets/training-log-preview.webp" alt="Preview of the Training Log fitness app">
+            <img src="portfolio-assets/training-log-preview.jpg" alt="Preview of the Training Log fitness app">
             <span class="demo-play" aria-hidden="true">↗</span>
             <span class="demo-caption">
               <span>Explore Training Log</span>
@@ -961,9 +996,11 @@
 
       <section id="connect">
         <div class="contact-box">
+
           <h3>Let's Connect.</h3>
 
           <div class="contact-links">
+
             <a class="button secondary-button"
                href="https://www.linkedin.com/in/brendasoljic"
                target="_blank"
@@ -982,7 +1019,9 @@
                href="mailto:brendasoljic8@gmail.com?subject=Portfolio%20Inquiry">
               Email
             </a>
+
           </div>
+
         </div>
       </section>
 
@@ -1004,7 +1043,7 @@
       <div class="project-modal-section">
         <h3>Why we built it</h3>
         <p>
-          Tuberculosis research produces a lot of valuable gene expression data. Most of it is published as supplementary Excel files attached to individual papers, and every study formats its data differently: different column names, gene identifiers and measurement scales. Comparing how a single gene behaves across studies meant opening several files, lining up the identifiers by hand and hoping nothing got lost along the way.
+          Tuberculosis research produces a lot of valuable gene expression data. Most of it is published as supplementary Excel files attached to individual papers, and every study formats its data differently: different column names, gene identifiers, and measurement scales. Comparing how a single gene behaves across studies meant opening several files, lining up the identifiers by hand, and hoping nothing got lost along the way.
         </p>
         <p style="margin-top:12px;">
           Working with my research partner Maya at VIDO, our goal was to bring that data into one place, so researchers could spend their time interpreting results instead of reformatting spreadsheets.
@@ -1014,7 +1053,7 @@
       <div class="project-modal-section">
         <h3>What it does</h3>
         <p>
-          The dashboard combines four published datasets: three transcriptomic studies and one proteomic study, covering conditions such as antibiotic (moxifloxacin) exposure and stress adaptation. Behind the scenes, each dataset is cleaned, standardized and merged into a single structured data object. Missing and duplicate gene IDs are handled automatically, and every value stays linked to its original publication.
+          The dashboard combines four published datasets: three transcriptomic studies and one proteomic study, covering conditions such as antibiotic (moxifloxacin) exposure and stress adaptation. Behind the scenes, each dataset is cleaned, standardized, and merged into a single structured data object. Missing and duplicate gene IDs are handled automatically, and every value stays linked to its original publication.
         </p>
         <ul style="margin-top:12px;">
           <li><strong>Browse by gene:</strong> Search any gene to see its expression values across every dataset, with adjusted p-values where they're available.</li>
@@ -1022,13 +1061,13 @@
           <li><strong>Explore heatmaps:</strong> View interactive heatmaps of selected genes or a window of neighbouring genes. Clicking any cell shows the gene details and links to the source publication.</li>
           <li><strong>Compare transcripts and proteins:</strong> Plot absolute transcript abundance against absolute protein abundance, with linear or log2 scaling.</li>
           <li><strong>Filter differentially expressed genes:</strong> Narrow the results by direction (up or down) and minimum fold-change.</li>
-          <li><strong>Trace the source:</strong> An overview page summarizes each experiment and links directly to the paper on PubMed, PMC or DOI.</li>
+          <li><strong>Trace the source:</strong> An overview page summarizes each experiment and links directly to the paper on PubMed, PMC, or DOI.</li>
         </ul>
       </div>
 
       <div class="project-modal-section">
         <h3>Built with</h3>
-        <p>R, Shiny, bslib, Bioconductor (SummarizedExperiment), plotly, DT, dplyr and readxl.</p>
+        <p>R, Shiny, bslib, Bioconductor (SummarizedExperiment), plotly, DT, dplyr, and readxl.</p>
       </div>
 
       <div class="project-modal-section">
@@ -1040,11 +1079,17 @@
 
       <div class="project-video">
         <h3>Dashboard walkthrough</h3>
-        <p>A walkthrough of the dashboard: searching a gene, comparing conditions, exploring the interactive heatmap and plotting transcript vs. protein abundance.</p>
+        <p>A walkthrough of the dashboard: searching a gene, comparing conditions, exploring the interactive heatmap, and plotting transcript vs. protein abundance.</p>
         <video id="vidoVideo" controls playsinline preload="metadata" poster="portfolio-assets/vido-database-preview.jpg">
           <source src="portfolio-assets/vido-database-demo.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
+        <p class="collaboration-credit">
+          Developed as part of a Clinical Bioinformatics placement with VIDO,
+          under the supervision of Dr. Mohamed Helmy, in collaboration with
+          Dr. Neeraj Dhar and Srivathsa Shankar Kurpad of the TB Imaging Lab
+          at the University of Saskatchewan.
+        </p>
       </div>
     </div>
   </div>
@@ -1058,7 +1103,7 @@
       <div class="project-modal-eyebrow">Product Design · Fitness Technology · AI-Assisted Development</div>
       <h2 id="trainingModalTitle">Training Log</h2>
       <p class="project-tagline">
-        A personal fitness app that brings workouts, running, nutrition, cycle tracking and recovery into one place.
+        A personal fitness app that brings workouts, running, nutrition, cycle tracking, and recovery into one place.
       </p>
 
       <div class="project-modal-section">
@@ -1071,37 +1116,37 @@
       <div class="project-modal-section">
         <h3>What it does</h3>
         <ul>
-          <li><strong>Build workouts:</strong> Choose a body part, yoga, mat Pilates or meditation, then set the time, goal, level and equipment. The app orders exercises and calculates sets, reps and rest to fit the session.</li>
+          <li><strong>Build workouts:</strong> Choose a body part, yoga, mat Pilates, or meditation, then set the time, goal, level, and equipment. The app orders exercises and calculates sets, reps, and rest to fit the session.</li>
           <li><strong>Learn the form:</strong> Each of the 66 exercises has an animated demonstration and short coaching cues.</li>
-          <li><strong>Log as you go:</strong> A workout player tracks every set, runs a rest timer and saves sessions to workout history.</li>
+          <li><strong>Log as you go:</strong> A workout player tracks every set, runs a rest timer, and saves sessions to workout history.</li>
           <li><strong>Track progress:</strong> Charts show top weight per session and estimated one-rep max for each exercise, plus weekly active minutes against goals.</li>
           <li><strong>Run and import:</strong> Log runs, follow plans from a first 5 km up to a marathon, and import activities from a Garmin Connect export.</li>
-          <li><strong>Eat to your targets:</strong> Daily calorie, protein, carbohydrate, fat and fibre targets are calculated from body stats and goals, with safeguards against an unsafe deficit.</li>
-          <li><strong>Fit your diet:</strong> Food lists and meal ideas follow eating styles, restrictions and dislikes, such as pescatarian and dairy-free, and portions scale to daily targets.</li>
+          <li><strong>Eat to your targets:</strong> Daily calorie, protein, carbohydrate, fat, and fibre targets are calculated from body stats and goals, with safeguards against an unsafe deficit.</li>
+          <li><strong>Fit your diet:</strong> Food lists and meal ideas follow eating styles, restrictions, and dislikes, such as pescatarian and dairy-free, and portions scale to daily targets.</li>
           <li><strong>Make recipes:</strong> Turn available ingredients into a recipe with calculated macros, then save it and log it.</li>
           <li><strong>Train with your cycle:</strong> View the estimated cycle phase, what to expect, and phase-based workout and meal suggestions. Cycle data is calculated inside the app and is not sent to Claude.</li>
-          <li><strong>Watch recovery:</strong> Import Oura readiness, sleep and activity scores alongside training data.</li>
+          <li><strong>Watch recovery:</strong> Import Oura readiness, sleep, and activity scores alongside training data.</li>
         </ul>
       </div>
 
       <div class="project-modal-section">
         <h3>Built with</h3>
         <p>
-          HTML, CSS and JavaScript in a single page. Exercise animations are SVG drawings driven by a small inverse-kinematics solver, which keeps planted hands and feet in place while the joints move. Calorie targets use the Mifflin-St Jeor equation, and Garmin and Oura exports are read with a custom CSV parser. Data is saved privately to the user's own account, and Claude generates the recipes.
+          HTML, CSS, and JavaScript in a single page. Exercise animations are SVG drawings driven by a small inverse-kinematics solver, which keeps planted hands and feet in place while the joints move. Calorie targets use the Mifflin-St Jeor equation, and Garmin and Oura exports are read with a custom CSV parser. Data is saved privately to the user's own account, and Claude generates the recipes.
         </p>
       </div>
 
       <div class="project-modal-section">
         <h3>Impact</h3>
         <p>
-          Every part of the app shapes the others: cycle phase shapes suggested workouts, dietary preferences shape meal ideas and recipes, and nutrition targets shape portion sizes. Building it took me from describing what I needed to a working product. Along the way, I made the design decisions, tested features against my own routine and refined the app through many rounds of changes.
+          Every part of the app shapes the others: cycle phase shapes suggested workouts, dietary preferences shape meal ideas and recipes, and nutrition targets shape portion sizes. Building it took me from describing what I needed to a working product. Along the way, I made the design decisions, tested features against my own routine, and refined the app through many rounds of changes.
         </p>
       </div>
 
       <div class="project-video training-video">
         <h3>App walkthrough</h3>
-        <p>A walkthrough of Training Log and its connected workout, nutrition, running, cycle and recovery features.</p>
-        <video id="trainingVideo" controls playsinline preload="metadata" poster="portfolio-assets/training-log-preview.webp">
+        <p>A walkthrough of Training Log and its connected workout, nutrition, running, cycle, and recovery features.</p>
+        <video id="trainingVideo" controls playsinline preload="metadata" poster="portfolio-assets/training-log-preview.jpg">
           <source src="portfolio-assets/TrainingApp_Demo.mp4" type="video/mp4">
           Your browser does not support HTML video.
         </video>
@@ -1122,7 +1167,6 @@
 
   <script>
     // MtB Experiment Dashboard popup
-
     const projectModal = document.getElementById('projectModal');
     const openProject = document.getElementById('openProject');
     const closeProject = document.getElementById('closeProject');
@@ -1145,15 +1189,11 @@
 
     openProject.addEventListener('click', showProject);
     closeProject.addEventListener('click', hideProject);
-
     projectModal.addEventListener('click', function(event) {
-      if (event.target === projectModal) {
-        hideProject();
-      }
+      if (event.target === projectModal) hideProject();
     });
 
     // Training Log popup
-
     const trainingModal = document.getElementById('trainingModal');
     const openTraining = document.getElementById('openTraining');
     const closeTraining = document.getElementById('closeTraining');
@@ -1176,15 +1216,11 @@
 
     openTraining.addEventListener('click', showTraining);
     closeTraining.addEventListener('click', hideTraining);
-
     trainingModal.addEventListener('click', function(event) {
-      if (event.target === trainingModal) {
-        hideTraining();
-      }
+      if (event.target === trainingModal) hideTraining();
     });
 
     // Close whichever project popup is open with Escape
-
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape' && projectModal.classList.contains('active')) {
         hideProject();

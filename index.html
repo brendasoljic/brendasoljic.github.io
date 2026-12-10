@@ -289,12 +289,12 @@
       color: var(--muted);
     }
 
-    /* Project cards and detail popups */
+    /* Project descriptions: allow both projects to use the full card width */
 
-    .project-description {
+    .project .project-description {
       color: var(--muted);
       font-size: 14px;
-      max-width: none;
+      max-width: none !important;
       width: 100%;
       margin-top: 12px;
     }
@@ -320,9 +320,7 @@
       transition: transform 0.25s ease;
     }
 
-    .demo-preview:hover img {
-      transform: scale(1.015);
-    }
+    .demo-preview:hover img { transform: scale(1.015); }
 
     /* Portrait preview for the Training Log mobile app */
 
@@ -428,9 +426,7 @@
       padding-left: 20px;
     }
 
-    .project-modal-section li {
-      margin-bottom: 8px;
-    }
+    .project-modal-section li { margin-bottom: 8px; }
 
     .project-video {
       margin-top: 30px;
@@ -477,18 +473,9 @@
     }
 
     @media (max-width: 700px) {
-      .demo-caption {
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      .project-modal {
-        padding: 28px 20px;
-      }
-
-      .project-modal .modal-close {
-        margin: -14px -10px 0 0;
-      }
+      .demo-caption { flex-direction: column; gap: 2px; }
+      .project-modal { padding: 28px 20px; }
+      .project-modal .modal-close { margin: -14px -10px 0 0; }
     }
 
     /* Additional About Me details */
@@ -945,6 +932,7 @@
           <p class="project-description">
             An R Shiny dashboard my research partner Maya and I built with the Vaccine and Infectious Disease Organization (VIDO). It brings published <em>M. tuberculosis</em> transcriptomic and proteomic datasets into one searchable tool, so researchers can look up a gene, compare conditions and visualize expression without digging through separate supplementary spreadsheets.
           </p>
+
           <div class="skills">
             <span class="skill">R</span>
             <span class="skill">Shiny</span>
@@ -953,6 +941,7 @@
             <span class="skill">Proteomics</span>
             <span class="skill">Interactive Data Visualization</span>
           </div>
+
           <button type="button" class="demo-preview" id="openProject" aria-label="View MtB Experiment Dashboard project details and video walkthrough">
             <img src="portfolio-assets/vido-database-preview.jpg" alt="Preview of the MtB Experiment Dashboard">
             <span class="demo-play" aria-hidden="true">↗</span>
@@ -969,6 +958,7 @@
           <p class="project-description">
             A mobile-first fitness app I designed and built with Claude, Anthropic's AI assistant. It builds workouts with animated form demos, logs sets and runs, sets calorie and macro targets that respect my diet, and adjusts its suggestions to each phase of the menstrual cycle. It brings workouts, food, running and cycle tracking together in one place.
           </p>
+
           <div class="skills">
             <span class="skill">HTML</span>
             <span class="skill">CSS</span>
@@ -977,6 +967,7 @@
             <span class="skill">SVG Animation</span>
             <span class="skill">Data Visualization</span>
           </div>
+
           <button type="button" class="demo-preview training-preview" id="openTraining" aria-label="View Training Log project details and video walkthrough">
             <img src="portfolio-assets/training-log-preview.jpg" alt="Preview of the Training Log fitness app">
             <span class="demo-play" aria-hidden="true">↗</span>
@@ -1245,9 +1236,7 @@
           headers: { 'Accept': 'application/json' }
         });
 
-        if (!response.ok) {
-          throw new Error('Form submission failed');
-        }
+        if (!response.ok) throw new Error('Form submission failed');
 
         contactFormContent.hidden = true;
         contactSuccess.hidden = false;
@@ -1261,7 +1250,6 @@
     });
 
     // MtB Experiment Dashboard popup
-
     const projectModal = document.getElementById('projectModal');
     const openProject = document.getElementById('openProject');
     const closeProject = document.getElementById('closeProject');
@@ -1285,13 +1273,10 @@
     openProject.addEventListener('click', showProject);
     closeProject.addEventListener('click', hideProject);
     projectModal.addEventListener('click', function(event) {
-      if (event.target === projectModal) {
-        hideProject();
-      }
+      if (event.target === projectModal) hideProject();
     });
 
     // Training Log popup
-
     const trainingModal = document.getElementById('trainingModal');
     const openTraining = document.getElementById('openTraining');
     const closeTraining = document.getElementById('closeTraining');
@@ -1315,13 +1300,10 @@
     openTraining.addEventListener('click', showTraining);
     closeTraining.addEventListener('click', hideTraining);
     trainingModal.addEventListener('click', function(event) {
-      if (event.target === trainingModal) {
-        hideTraining();
-      }
+      if (event.target === trainingModal) hideTraining();
     });
 
-    // Close whichever popup is open with Escape
-
+    // Close whichever project popup is open with Escape
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape' && contactModal.classList.contains('active')) {
         hideContact();

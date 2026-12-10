@@ -289,12 +289,13 @@
       color: var(--muted);
     }
 
-    /* VIDO project card and detail popup */
+    /* Project cards and detail popups */
 
     .project-description {
       color: var(--muted);
       font-size: 14px;
-      max-width: 780px;
+      max-width: none;
+      width: 100%;
       margin-top: 12px;
     }
 
@@ -319,9 +320,12 @@
       transition: transform 0.25s ease;
     }
 
-    .demo-preview:hover img { transform: scale(1.015); }
+    .demo-preview:hover img {
+      transform: scale(1.015);
+    }
 
     /* Portrait preview for the Training Log mobile app */
+
     .training-preview img {
       object-fit: contain;
       object-position: center;
@@ -424,7 +428,9 @@
       padding-left: 20px;
     }
 
-    .project-modal-section li { margin-bottom: 8px; }
+    .project-modal-section li {
+      margin-bottom: 8px;
+    }
 
     .project-video {
       margin-top: 30px;
@@ -452,6 +458,7 @@
 
     /* Training Log is a portrait-format mobile app recording.
        Keep its natural aspect ratio and give it enough height to be readable. */
+
     .project-video.training-video video {
       display: block;
       width: auto;
@@ -470,9 +477,18 @@
     }
 
     @media (max-width: 700px) {
-      .demo-caption { flex-direction: column; gap: 2px; }
-      .project-modal { padding: 28px 20px; }
-      .project-modal .modal-close { margin: -14px -10px 0 0; }
+      .demo-caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .project-modal {
+        padding: 28px 20px;
+      }
+
+      .project-modal .modal-close {
+        margin: -14px -10px 0 0;
+      }
     }
 
     /* Additional About Me details */
@@ -890,7 +906,6 @@
               <span class="skill">Lab: PCR, cell culture, microscopy</span>
             </div>
 
-
             <div class="profile-details">
               <div class="profile-detail">
                 <div class="profile-detail-icon" aria-hidden="true">◎</div>
@@ -997,12 +1012,9 @@
               GitHub
             </a>
 
-            <a class="button secondary-button"
-               href="https://mail.google.com/mail/?view=cm&fs=1&to=brendasoljic8%40gmail.com&su=Portfolio%20Inquiry"
-               target="_blank"
-               rel="noopener noreferrer">
+            <button class="button secondary-button" type="button" id="openContact">
               Email
-            </a>
+            </button>
 
           </div>
 
@@ -1011,6 +1023,43 @@
 
     </div>
   </main>
+
+  <!-- Email Contact Popup -->
+
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <button type="button" class="modal-close" id="closeContact" aria-label="Close contact form">&times;</button>
+
+      <div id="contactFormContent">
+        <div class="modal-eyebrow">Get in touch</div>
+        <h2 id="contactModalTitle">Let's Connect.</h2>
+        <p class="modal-description">Have a question or want to discuss an opportunity? Send me a message.</p>
+
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xeakajak" method="POST">
+          <label for="contactName">Name</label>
+          <input type="text" id="contactName" name="name" autocomplete="name" required>
+
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" autocomplete="email" required>
+
+          <label for="contactSubject">Subject</label>
+          <input type="text" id="contactSubject" name="subject" required>
+
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" required></textarea>
+
+          <button type="submit" class="button" id="sendMessage">Send Message</button>
+          <p id="formError" role="alert" hidden style="color:#a32626; margin-top:12px; font-size:12px;">Sorry, your message could not be sent. Please try again.</p>
+        </form>
+      </div>
+
+      <div class="success-message" id="contactSuccess" role="status" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. I'll be in touch soon.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- MtB Experiment Dashboard Project Popup -->
 
@@ -1153,7 +1202,66 @@
   <!-- Project modal functionality -->
 
   <script>
+    // Email contact popup and Formspree submission
+    const contactModal = document.getElementById('contactModal');
+    const openContact = document.getElementById('openContact');
+    const closeContact = document.getElementById('closeContact');
+    const contactForm = document.getElementById('contactForm');
+    const contactFormContent = document.getElementById('contactFormContent');
+    const contactSuccess = document.getElementById('contactSuccess');
+    const sendMessage = document.getElementById('sendMessage');
+    const formError = document.getElementById('formError');
+
+    function showContact() {
+      contactModal.classList.add('active');
+      contactModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      document.getElementById('contactName').focus();
+    }
+
+    function hideContact() {
+      contactModal.classList.remove('active');
+      contactModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      openContact.focus();
+    }
+
+    openContact.addEventListener('click', showContact);
+    closeContact.addEventListener('click', hideContact);
+    contactModal.addEventListener('click', function(event) {
+      if (event.target === contactModal) hideContact();
+    });
+
+    contactForm.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      formError.hidden = true;
+      sendMessage.disabled = true;
+      sendMessage.textContent = 'Sending...';
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (!response.ok) {
+          throw new Error('Form submission failed');
+        }
+
+        contactFormContent.hidden = true;
+        contactSuccess.hidden = false;
+        contactForm.reset();
+      } catch (error) {
+        formError.hidden = false;
+      } finally {
+        sendMessage.disabled = false;
+        sendMessage.textContent = 'Send Message';
+      }
+    });
+
     // MtB Experiment Dashboard popup
+
     const projectModal = document.getElementById('projectModal');
     const openProject = document.getElementById('openProject');
     const closeProject = document.getElementById('closeProject');
@@ -1177,10 +1285,13 @@
     openProject.addEventListener('click', showProject);
     closeProject.addEventListener('click', hideProject);
     projectModal.addEventListener('click', function(event) {
-      if (event.target === projectModal) hideProject();
+      if (event.target === projectModal) {
+        hideProject();
+      }
     });
 
     // Training Log popup
+
     const trainingModal = document.getElementById('trainingModal');
     const openTraining = document.getElementById('openTraining');
     const closeTraining = document.getElementById('closeTraining');
@@ -1204,12 +1315,17 @@
     openTraining.addEventListener('click', showTraining);
     closeTraining.addEventListener('click', hideTraining);
     trainingModal.addEventListener('click', function(event) {
-      if (event.target === trainingModal) hideTraining();
+      if (event.target === trainingModal) {
+        hideTraining();
+      }
     });
 
-    // Close whichever project popup is open with Escape
+    // Close whichever popup is open with Escape
+
     document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && projectModal.classList.contains('active')) {
+      if (event.key === 'Escape' && contactModal.classList.contains('active')) {
+        hideContact();
+      } else if (event.key === 'Escape' && projectModal.classList.contains('active')) {
         hideProject();
       } else if (event.key === 'Escape' && trainingModal.classList.contains('active')) {
         hideTraining();
